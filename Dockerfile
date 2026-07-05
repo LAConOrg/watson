@@ -5,6 +5,16 @@ WORKDIR /home/build
 
 RUN ["./gradlew",  "--no-daemon", "clean", "shadowJar"]
 
-FROM openjdk:24
+FROM eclipse-temurin:24-jre
 
-COPY --from=build /home/build/build/libs/*-all.jar /usr/local/share/watson.jar
+RUN groupadd -r watson && useradd -r -g watson watson
+
+COPY --from=build /home/build/build/libs/watson.jar /usr/local/share/watson.jar
+
+VOLUME /data
+
+USER watson
+WORKDIR /usr/local/share
+
+ENTRYPOINT ["java", "-jar", "watson.jar"]
+CMD ["/config/secrets.yaml", "/config/config.yaml"]
