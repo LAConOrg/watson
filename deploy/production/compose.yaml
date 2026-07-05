@@ -1,6 +1,6 @@
 services:
   watson:
-    image: ghcr.io/laconorg/watson:${IMAGE_TAG:-main}
+    image: ghcr.io/laconorg/watson:${IMAGE_TAG:-lacon}
     restart: always
     volumes:
       - ./config:/config:ro
