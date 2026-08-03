@@ -491,7 +491,7 @@ public class ProgrammeModule {
     }
     List<ProgrammeItem> items;
     try {
-      items = objectMapper.readValue(response.body(), new TypeReference<ProgrammeDocument>() {}).program();
+      items = objectMapper.readValue(response.body(), new TypeReference<ProgrammeDocument>() {}).schedule();
     } catch (JacksonException e) {
       // If we can't parse the new format, try the old format
       items = objectMapper.readValue(response.body(), new TypeReference<List<ProgrammeItem>>() {
