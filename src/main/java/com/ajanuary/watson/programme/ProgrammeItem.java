@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.fasterxml.jackson.databind.util.StdConverter;
@@ -24,7 +25,7 @@ public record ProgrammeItem(
     @JsonDeserialize(using = TagDeserializer.class) List<String> tags,
     LocalDate date,
     LocalTime time,
-    ZonedDateTime dateTime,
+    @JsonProperty("datetime") ZonedDateTime dateTime,
     int mins,
     @JsonDeserialize(converter = LocationConverter.class) String loc,
     @JsonDeserialize(using = PersonDeserializer.class) List<String> people,
